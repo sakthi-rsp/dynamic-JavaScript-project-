@@ -1,19 +1,23 @@
 const API_URL = "https://fakestoreapi.com/products";
 
-async function fetchProducts() {
+async function getProducts() {
+
     try {
+
         const response = await fetch(API_URL);
 
         if (!response.ok) {
-            throw new Error("Failed to fetch products");
+            throw new Error("Unable to fetch products");
         }
 
-        const products = await response.json();
+        const data = await response.json();
 
-        return products;
+        return data;
 
     } catch (error) {
-        console.log("API Error:", error);
+
+        console.error("API Error:", error);
+
         throw error;
     }
 }
