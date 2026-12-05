@@ -91,4 +91,4 @@ sortSelect.addEventListener("change", sortProducts);
 }
 
 fetchProducts();
-}
+
