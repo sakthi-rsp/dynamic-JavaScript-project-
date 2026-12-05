@@ -26,6 +26,7 @@ async function fetchProducts() {
         error.style.display = "block";
 
     } finally {
+    if (loading) {
         loading.style.display = "none";
     }
 }
