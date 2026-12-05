@@ -15,15 +15,7 @@ async function fetchProducts() {
         loading.style.display = "block";
         error.style.display = "none";
 
-        const response = await fetch(
-            "https://fakestoreapi.com/products"
-        );
-
-        if (!response.ok) {
-            throw new Error("Failed to fetch products");
-        }
-
-        products = await response.json();
+        products = await getProducts();
 
         filteredProducts = [...products];
 
