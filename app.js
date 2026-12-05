@@ -42,7 +42,7 @@ function displayProducts(productList) {
 
         card.className = "product-card";
 
-        card.innerHTML = `
+        card.innerHTML = ()`
             <img src="${product.image}" alt="${product.title}">
 
             <h3>${product.title}</h3>
@@ -91,3 +91,4 @@ sortSelect.addEventListener("change", sortProducts);
 }
 
 fetchProducts();
+}
