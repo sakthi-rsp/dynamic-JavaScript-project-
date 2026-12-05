@@ -88,7 +88,7 @@ function displayProducts(productList) {
     searchInput.addEventListener("input", searchProducts);
 
 sortSelect.addEventListener("change", sortProducts);
-}
+
 
 fetchProducts();
 
