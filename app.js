@@ -16,7 +16,6 @@ async function fetchProducts() {
         error.style.display = "none";
 
         products = await getProducts();
-
         filteredProducts = [...products];
 
         displayProducts(filteredProducts);
@@ -26,35 +25,30 @@ async function fetchProducts() {
         error.style.display = "block";
 
     } finally {
-    if (loading) {
-        loading.style.display = "none";
+        if (loading) {
+            loading.style.display = "none";
+        }
     }
 }
 
-
 function displayProducts(productList) {
-
     productContainer.innerHTML = "";
 
     productList.forEach(product => {
-
         const card = document.createElement("div");
 
         card.className = "product-card";
 
-        card.innerHTML = ()`
+        card.innerHTML = `
             <img src="${product.image}" alt="${product.title}">
-
             <h3>${product.title}</h3>
-
             <p class="price">$${product.price}</p>
-
             <p class="category">${product.category}</p>
         `;
 
         productContainer.appendChild(card);
     });
-
+}
     function searchProducts() {
 
     const searchText = searchInput.value.toLowerCase();
