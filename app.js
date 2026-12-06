@@ -1,6 +1,5 @@
 const searchInput = document.getElementById("search");
 const sortSelect = document.getElementById("sort");
-
 const loading = document.getElementById("loading");
 const error = document.getElementById("error");
 
@@ -49,8 +48,8 @@ function displayProducts(productList) {
         productContainer.appendChild(card);
     });
 }
-    function searchProducts() {
 
+function searchProducts() {
     const searchText = searchInput.value.toLowerCase();
 
     filteredProducts = products.filter(product =>
@@ -60,17 +59,15 @@ function displayProducts(productList) {
     displayProducts(filteredProducts);
 }
 
-    function sortProducts() {
-
+function sortProducts() {
     const sortValue = sortSelect.value;
 
     if (sortValue === "low") {
         filteredProducts.sort((a, b) =>
             a.price - b.price
         );
-    }
 
-    else if (sortValue === "high") {
+    } else if (sortValue === "high") {
         filteredProducts.sort((a, b) =>
             b.price - a.price
         );
@@ -79,10 +76,7 @@ function displayProducts(productList) {
     displayProducts(filteredProducts);
 }
 
-    searchInput.addEventListener("input", searchProducts);
-
+searchInput.addEventListener("input", searchProducts);
 sortSelect.addEventListener("change", sortProducts);
 
-
 fetchProducts();
-
